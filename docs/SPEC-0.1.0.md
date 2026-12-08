@@ -46,7 +46,7 @@ A set is used in three ways:
    - **"Make picture (AI)"** uses OpenAI through Hub, in the style below;
    - **"Upload picture"** sends the teacher's own file into the Media Library;
    - the picture can be removed.
-7. **Picture style (tested 8 Dec 2026):** hand-drawn ink lines with flat colour fills, a magazine spot illustration, very simple. The prompt is in T6.
+7. **Picture style (changed in 0.1.3, 8 Dec 2026):** loose pen-and-ink with soft watercolour washes, natural colours, one object in TBT blue, fading into white paper; very simple. Tested best in Gemini. The prompt is in T6.
 8. **Approve and share** per the standard, with **"Put it in a lesson"** (§5).
 9. **Access:** like Flashcards. The teacher tools follow `tbt_use_teaching_tools` / `tbts_manage` / `manage_options`, and lists are owner-scoped. A published set is open to anyone with the link, with no login needed.
 10. Tablet and desktop only, like the other tools. The deck page still works on a phone, as Flashcards' does.
@@ -308,11 +308,11 @@ Situation: A team of ten people wants to buy a £200 farewell present for a popu
 - Prompt template (keep the wording):
 
 ```
-A square illustration. Hand-drawn ink line illustration with flat colour fills: thin, slightly uneven black ink lines, flat colour fills that don't quite match the lines, like a spot illustration in a magazine. Plenty of empty off-white background. Natural, true-to-life colours, like a photo in a camera's natural colour profile: soft colours with gentle contrast that sit calmly together, realistic skin tones and hair, warm natural daylight. A varied, everyday palette (warm earth tones, ochre, terracotta, sage and olive green, warm greys, soft creams), with each object in its own natural colour. Exactly one object in the scene is deep blue (#0856C9); nothing else is blue. Not neon, not oversaturated, not cartoonish, but not monochrome or washed out either.
+A square illustration in loose pen-and-ink with soft watercolour washes, like a page from an illustrator's sketchbook. Thin, slightly uneven ink lines over transparent watercolour that bleeds a little past the lines, with visible paper texture. Natural, gentle colours in warm daylight: real skin tones, soft earth tones, muted greens, creams. One object is a clear deep blue (#0856C9) wash, the boldest colour in the picture, while everything else keeps its natural colour. The picture fades into plain white paper towards the edges, with only a hint of background.
 
 Scene: show one simple, everyday moment from this situation (not the question at the end of it): {TITLE}. {SITUATION}
 
-Keep it simple: no more than three people, shown from the waist up, filling about half of the square. No small decorative details. No text, letters, numbers, labels, prices or logos anywhere. It must read clearly as a small 150 × 150 px thumbnail.
+Keep it simple: one or two people, shown from the waist up, filling about half of the square, and no more than two or three objects. No busy background, no small decorative details. No text, letters, numbers, labels, prices or logos anywhere. It must read clearly as a small 150 × 150 px thumbnail.
 ```
 
 - Needs a title or a situation → else 400 *"Add a title or a situation first: the picture is drawn from them."*
