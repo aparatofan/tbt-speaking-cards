@@ -1,0 +1,649 @@
+/* TBT Speaking Cards 0.1.0 — teacher pages (library + builder).
+   Built on tbt-tokens (TBT Hub, or the vendored copy). Every class carries the
+   tbtsc- prefix; nothing reuses another plugin's class names. Divi uppercases
+   headings and styles buttons site-wide, so both are reset here. */
+
+.tbtsc-tool {
+  font-family: var(--tbt-font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tbt-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tbtsc-tool *,
+.tbtsc-tool *::before,
+.tbtsc-tool *::after {
+  box-sizing: border-box;
+}
+
+.tbtsc-tool h2,
+.tbtsc-tool h3 {
+  text-transform: none !important;
+  letter-spacing: normal;
+  padding: 0;
+}
+
+.tbtsc-tool button,
+.tbtsc-tool input,
+.tbtsc-tool textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.tbtsc-tool [hidden] {
+  display: none !important;
+}
+
+.tbtsc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.tbtsc-tool .tbtsc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid var(--tbt-blue);
+  border-radius: var(--tbt-radius-pill);
+  background: var(--tbt-blue);
+  color: #FFFFFF;
+  font-family: var(--tbt-font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.tbtsc-tool .tbtsc-button:hover:not([disabled]) {
+  background: var(--tbt-blue-dark);
+  border-color: var(--tbt-blue-dark);
+  color: #FFFFFF;
+}
+
+.tbtsc-tool .tbtsc-button[disabled] {
+  opacity: .5;
+  cursor: default;
+}
+
+.tbtsc-tool .tbtsc-button:focus-visible,
+.tbtsc-library .tbtsc-btn:focus-visible {
+  box-shadow: var(--tbt-focus-ring);
+  outline: none;
+}
+
+.tbtsc-library .tbtsc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--tbt-border);
+  border-radius: var(--tbt-radius-control);
+  background: var(--tbt-surface);
+  color: var(--tbt-blue-dark);
+  font-family: var(--tbt-font-ui);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tbtsc-library .tbtsc-btn:hover:not([disabled]) {
+  border-color: var(--tbt-blue);
+  background: var(--tbt-input);
+  color: var(--tbt-blue-dark);
+}
+
+.tbtsc-library .tbtsc-btn[disabled] {
+  opacity: .5;
+  cursor: default;
+}
+
+.tbtsc-library .tbtsc-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.tbtsc-library .tbtsc-btn--danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--tbt-error);
+}
+
+.tbtsc-library .tbtsc-btn--danger:hover:not([disabled]) {
+  border-color: #F3C9C9;
+  background: var(--tbt-error-bg);
+  color: var(--tbt-error);
+}
+
+.tbtsc-library .tbtsc-btn.is-done {
+  border-color: #BFE3CD;
+  background: var(--tbt-success-bg);
+  color: var(--tbt-success);
+}
+
+/* ---------- Admin Bar (as Matching Games / Swipe ship it) ---------- */
+
+.tbtsc-section-title {
+  margin: 0;
+  color: var(--tbt-blue);
+  font-family: var(--tbt-font-content);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+.tbtsc-libbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tbtsc-libbar__title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 234px;
+}
+
+.tbtsc-libbar__line {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 1px;
+  background: var(--tbt-border);
+}
+
+.tbtsc-libbar__filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tbtsc-libbar__search {
+  position: relative;
+  flex: 0 0 300px;
+  min-width: 0;
+}
+
+/* Empty library: the title's line runs to the button on its own. */
+.tbtsc-libbar.is-empty .tbtsc-libbar__title {
+  flex: 1 1 auto;
+}
+
+.tbtsc-libbar__icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: var(--tbt-blue);
+  pointer-events: none;
+}
+
+.tbtsc-tool .tbtsc-libbar__input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 44px 13px 46px;
+  border: 1.5px solid var(--tbt-border);
+  border-radius: var(--tbt-radius-control);
+  background-color: var(--tbt-input);
+  color: var(--tbt-ink);
+  font-family: var(--tbt-font-ui);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.tbtsc-libbar__input::-webkit-search-cancel-button,
+.tbtsc-libbar__input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.tbtsc-libbar__input::placeholder {
+  color: var(--tbt-muted);
+}
+
+.tbtsc-tool .tbtsc-libbar__input:hover {
+  border-color: color-mix(in srgb, var(--tbt-blue) 50%, var(--tbt-border));
+}
+
+.tbtsc-tool .tbtsc-libbar__input:focus {
+  border-color: var(--tbt-blue);
+  background-color: var(--tbt-surface);
+  box-shadow: var(--tbt-focus-ring);
+  outline: none;
+}
+
+.tbtsc-tool .tbtsc-libbar__clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tbt-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.tbtsc-tool .tbtsc-libbar__clear:hover {
+  background: var(--tbt-selected-bg);
+  color: var(--tbt-blue);
+}
+
+/* The Admin Bar button: fixed 250 x 53, no shadow, uppercase. */
+.tbtsc-tool .tbtsc-button.tbtsc-libbar__cta {
+  flex: 0 0 250px;
+  width: 250px;
+  min-height: 53px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: var(--tbt-button-track);
+  text-transform: var(--tbt-button-case);
+  box-shadow: none;
+}
+
+.tbtsc-libbar__summary {
+  margin: -8px 0 24px;
+  color: var(--tbt-muted);
+  font-family: var(--tbt-font-ui);
+  font-size: 15px;
+}
+
+.tbtsc-tool .tbtsc-libbar__link {
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tbt-blue);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .tbtsc-libbar__line {
+    display: none;
+  }
+
+  .tbtsc-libbar__title {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .tbtsc-libbar__filter {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .tbtsc-libbar__search {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 580px) {
+  .tbtsc-libbar__title {
+    flex-basis: 100%;
+  }
+
+  .tbtsc-tool .tbtsc-button.tbtsc-libbar__cta {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+
+/* ---------- Library rows ---------- */
+
+.tbtsc-sets {
+  display: grid;
+  gap: 14px;
+}
+
+.tbtsc-set {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: center;
+  padding: 20px 24px;
+  border: 1px solid var(--tbt-border);
+  border-radius: var(--tbt-radius-card);
+  background: var(--tbt-surface);
+  box-shadow: var(--tbt-shadow);
+}
+
+.tbtsc-set__main {
+  min-width: 0;
+}
+
+.tbtsc-tool .tbtsc-set__title {
+  margin: 0 0 4px;
+  color: var(--tbt-ink);
+  font-family: var(--tbt-font-content);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tbtsc-set__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  color: var(--tbt-muted);
+  font-size: 14px;
+}
+
+.tbtsc-chip {
+  padding: 2px 9px;
+  border: 1px solid var(--tbt-border);
+  border-radius: var(--tbt-radius-pill);
+  background: var(--tbt-input);
+  color: var(--tbt-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tbtsc-set__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.tbtsc-empty {
+  padding: 48px 16px;
+  color: var(--tbt-muted);
+  text-align: center;
+}
+
+
+.tbtsc-chip--draft {
+  border-color: #8299B8;
+  background: #8299B8;
+  color: #FFFFFF;
+}
+
+.tbtsc-error {
+  margin: 12px 0 0;
+  color: var(--tbt-error);
+  font-weight: 600;
+}
+
+.tbtsc-error--block {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border: 1px solid #F3C9C9;
+  border-radius: var(--tbt-radius-card);
+  background: var(--tbt-error-bg);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Builder — Translation Drill's stage cards and its "Approve and share"
+   stage (TBT Approve-and-Share standard), with the tbtsc- prefix. Values are
+   the standard's §3 values, pinned here so the stage matches Drill side by
+   side whichever tbt-tokens copy is loaded. Buttons, fields and headings are
+   pinned with !important where the theme styles bare elements, as in Drill.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.tbtsc-builder {
+  --sc-ink: #0E2A4F;
+  --sc-ink-soft: #4E6689;
+  --sc-ink-faint: #8299B8;
+  --sc-blue: #0856C9;
+  --sc-blue-deep: #06429B;
+  --sc-blue-wash: #E3EEFD;
+  --sc-blue-tint: #F5F9FF;
+  --sc-periwinkle: #7BA7E8;
+  --sc-action: #0856C9;
+  --sc-action-hover: #4B84CE;
+  --sc-green: #2E7D4F;
+  --sc-maroon: #8E2C3B;
+  --sc-surface: #FFFFFF;
+  --sc-line: #D5E2F5;
+  --sc-line-soft: #E8F0FB;
+  --sc-warn: #8A5A00;
+  --sc-warn-bg: #FFF6E0;
+  --sc-warn-line: #B07605;
+  --sc-s2: 8px; --sc-s3: 12px; --sc-s4: 16px; --sc-s5: 24px; --sc-s6: 32px; --sc-s7: 48px;
+  --sc-r-md: 12px; --sc-r-lg: 16px; --sc-r-xl: 22px; --sc-r-pill: 999px;
+  --sc-shadow-md: 0 2px 4px rgba(14,42,79,.07), 0 12px 28px rgba(14,42,79,.10);
+  --sc-shadow-action: 0 2px 6px rgba(8,86,201,.24), 0 10px 24px rgba(8,86,201,.18);
+  --sc-display: 'Roboto Slab', Georgia, serif;
+  --sc-body: 'Roboto', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --sc-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sc-ease: cubic-bezier(.22, .61, .36, 1);
+
+  color: var(--sc-ink);
+  font-family: var(--sc-body);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* The pinned display:inline-flex !important on buttons outranks a plain
+   [hidden], so a hidden button stayed on screen in Drill. Doubling the
+   attribute out-ranks every pinned rule here. */
+.tbtsc-builder [hidden][hidden][hidden] { display: none !important; }
+
+.tbtsc-stage { margin-bottom: var(--sc-s7); }
+.tbtsc-another-row { display: flex; justify-content: center; margin: var(--sc-s6) 0 var(--sc-s7); }
+.tbtsc-stage-card {
+  background-color: var(--sc-surface); border: 1px solid var(--sc-line);
+  border-top: 5px solid var(--sc-blue); border-radius: var(--sc-r-xl);
+  box-shadow: var(--sc-shadow-md); padding: var(--sc-s6);
+}
+.tbtsc-stage-head { margin-bottom: var(--sc-s5); }
+.tbtsc-builder .tbtsc-stage-title {
+  font-family: var(--sc-display) !important; font-size: 28px !important; font-weight: 700;
+  line-height: 1.25 !important; letter-spacing: -.01em; color: var(--sc-ink) !important;
+  margin: 0 !important; padding: 0 !important; text-transform: none !important;
+}
+.tbtsc-stage-title b { color: var(--sc-blue); font-weight: 700; margin-right: 6px; }
+.tbtsc-builder .tbtsc-stage-sub { font-size: 17px; color: var(--sc-ink-soft); margin: var(--sc-s2) 0 0 !important; padding: 0 !important; max-width: 72ch; }
+
+/* ---------- Form ---------- */
+.tbtsc-builder .tbtsc-label {
+  display: block; font-family: var(--sc-display); font-size: 15px; font-weight: 600;
+  color: var(--sc-ink); margin-bottom: var(--sc-s2); padding: 0;
+}
+.tbtsc-optional { font-family: var(--sc-body); font-weight: 400; color: var(--sc-ink-faint); font-size: 14px; margin-left: 4px; }
+.tbtsc-builder .tbtsc-help { font-size: 15px; color: var(--sc-ink-soft); margin: var(--sc-s2) 0 0 !important; padding: 0 !important; }
+.tbtsc-builder .tbtsc-help--inline { margin: 0 !important; }
+.tbtsc-builder .tbtsc-input, .tbtsc-builder .tbtsc-select, .tbtsc-builder .tbtsc-textarea {
+  display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+  background-color: var(--sc-blue-tint) !important; border: 1.5px solid var(--sc-line) !important;
+  border-radius: var(--sc-r-md) !important; padding: 13px var(--sc-s4) !important;
+  font-family: var(--sc-body) !important; font-size: 16px !important; line-height: 1.4 !important;
+  color: var(--sc-ink) !important; box-shadow: none; margin: 0 !important; height: auto !important;
+  transition: border-color .18s var(--sc-ease), background-color .18s var(--sc-ease), box-shadow .18s var(--sc-ease);
+}
+.tbtsc-builder .tbtsc-input::placeholder, .tbtsc-builder .tbtsc-textarea::placeholder { color: var(--sc-ink-faint) !important; }
+.tbtsc-builder .tbtsc-input:hover, .tbtsc-builder .tbtsc-select:hover, .tbtsc-builder .tbtsc-textarea:hover { border-color: var(--sc-periwinkle) !important; }
+.tbtsc-builder .tbtsc-input:focus, .tbtsc-builder .tbtsc-select:focus, .tbtsc-builder .tbtsc-textarea:focus {
+  outline: none; background-color: var(--sc-surface) !important;
+  border-color: var(--sc-blue) !important; box-shadow: 0 0 0 4px var(--sc-blue-wash);
+}
+.tbtsc-builder .tbtsc-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%230856C9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right var(--sc-s4) center !important;
+  padding-right: var(--sc-s7) !important;
+}
+.tbtsc-builder .tbtsc-textarea { min-height: 84px !important; resize: vertical; line-height: 1.55 !important; }
+.tbtsc-builder .tbtsc-textarea--phrases { min-height: 72px !important; }
+.tbtsc-builder .tbtsc-input--mono { font-family: var(--sc-mono) !important; font-size: 14px !important; background-color: var(--sc-surface) !important; }
+.tbtsc-row3 { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,2fr); gap: var(--sc-s4); }
+
+/* ---------- Buttons (Drill's pills) ---------- */
+.tbtsc-builder .tbtsc-btn {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: var(--sc-s2);
+  width: auto !important; min-width: 0 !important; max-width: 100% !important;
+  height: auto !important; min-height: 0 !important;
+  font-family: var(--sc-body); font-weight: 600; font-size: 16px !important; line-height: 1.2 !important;
+  text-transform: uppercase; letter-spacing: .08em; text-align: center; text-decoration: none !important;
+  white-space: nowrap !important; border: 0; border-radius: var(--sc-r-pill) !important;
+  padding: 17px var(--sc-s7) !important; cursor: pointer; position: relative;
+  transition: transform .16s var(--sc-ease), background-color .16s var(--sc-ease), box-shadow .16s var(--sc-ease), border-color .16s var(--sc-ease), color .16s var(--sc-ease);
+}
+.tbtsc-builder .tbtsc-btn:active { transform: translateY(1px); }
+.tbtsc-builder .tbtsc-btn[disabled] { opacity: .5; cursor: default; }
+.tbtsc-builder .tbtsc-btn--primary { background-color: var(--sc-action) !important; color: #FFFFFF !important; box-shadow: var(--sc-shadow-action); }
+.tbtsc-builder .tbtsc-btn--primary:hover:not([disabled]) { background-color: var(--sc-action-hover) !important; color: #FFFFFF !important; }
+.tbtsc-builder .tbtsc-btn--ghost {
+  background-color: var(--sc-surface) !important; color: var(--sc-blue-deep) !important;
+  border: 1.5px solid var(--sc-line) !important; text-transform: none; letter-spacing: .01em;
+  font-family: var(--sc-display); padding: 9px var(--sc-s5) !important; font-size: 15px !important;
+}
+.tbtsc-builder .tbtsc-btn--ghost:hover:not([disabled]) { border-color: var(--sc-blue) !important; background-color: var(--sc-blue-wash) !important; }
+.tbtsc-builder .tbtsc-btn--ghost.tbtsc-btn--fill { background-color: var(--sc-blue) !important; color: #FFFFFF !important; border-color: var(--sc-blue) !important; }
+.tbtsc-builder .tbtsc-btn--ghost.tbtsc-btn--fill:hover:not([disabled]) { background-color: var(--sc-blue-deep) !important; border-color: var(--sc-blue-deep) !important; color: #FFFFFF !important; }
+.tbtsc-builder .tbtsc-btn--sm { padding: 7px 14px !important; font-size: 14px !important; }
+.tbtsc-builder .tbtsc-btn:focus-visible, .tbtsc-builder .tbtsc-linkbtn:focus-visible { outline: 2px solid var(--sc-blue); outline-offset: 3px; }
+.tbtsc-builder .tbtsc-linkbtn {
+  display: inline; padding: 0 !important; border: 0 !important; background: none !important;
+  font: inherit; font-family: var(--sc-body); font-size: 15px; font-weight: 600; color: var(--sc-blue) !important;
+  text-decoration: underline !important; text-underline-offset: 3px; cursor: pointer;
+  min-height: 0 !important; width: auto !important; text-transform: none; letter-spacing: 0; box-shadow: none;
+}
+.tbtsc-builder .tbtsc-linkbtn[disabled] { opacity: .5; cursor: default; }
+.tbtsc-builder .tbtsc-linkbtn--soft { color: var(--sc-ink-soft) !important; font-weight: 500; }
+.tbtsc-builder .tbtsc-linkbtn--danger { color: var(--sc-maroon) !important; }
+.tbtsc-builder .tbtsc-linkbtn--icon { text-decoration: none !important; font-size: 18px; line-height: 1; padding: 2px 4px !important; }
+
+/* ---------- Back link, notices ---------- */
+.tbtsc-builder .tbtsc-backlink { display: inline-block; font-size: 15px; color: var(--sc-ink-soft); text-decoration: none; margin-bottom: var(--sc-s4); }
+.tbtsc-builder .tbtsc-backlink:hover { color: var(--sc-blue); text-decoration: underline; }
+.tbtsc-notice { border-radius: var(--sc-r-md); padding: var(--sc-s3) var(--sc-s4); margin-bottom: var(--sc-s4); font-size: 15px; }
+.tbtsc-notice--error { background-color: #FAF0F0; border-left: 4px solid var(--sc-maroon); color: var(--sc-maroon); }
+.tbtsc-builder .tbtsc-loading { color: var(--sc-ink-soft); }
+.tbtsc-builder .tbtsc-err { color: var(--sc-maroon); font-weight: 600; font-size: 15px; margin: 10px 0 0 !important; padding: 0 !important; }
+.tbtsc-builder .tbtsc-usage { font-size: 15px; color: var(--sc-ink-soft); margin: var(--sc-s3) 0 0 !important; padding: 0 !important; }
+
+/* ---------- Card editors (prototype) ---------- */
+.tbtsc-items { display: flex; flex-direction: column; gap: var(--sc-s4); }
+.tbtsc-item {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sc-s5);
+  padding: 20px; border: 1.5px solid var(--sc-line); border-radius: var(--sc-r-lg);
+  background: var(--sc-surface); transition: border-color .15s, box-shadow .15s;
+}
+.tbtsc-item.is-current { border-color: var(--sc-blue); box-shadow: 0 0 0 4px var(--sc-blue-wash); }
+.tbtsc-item-num { font: 700 13px var(--sc-mono); letter-spacing: .12em; color: var(--sc-ink-faint); text-transform: uppercase; }
+.tbtsc-thumb {
+  width: 150px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; position: relative;
+  background: var(--sc-blue-tint); border: 1.5px dashed var(--sc-line);
+  display: flex; align-items: center; justify-content: center;
+}
+.tbtsc-thumb.has-image { border-style: solid; border-color: transparent; box-shadow: 0 2px 10px rgba(8,86,201,.14); }
+.tbtsc-builder .tbtsc-thumb img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; margin: 0; border-radius: 0; }
+.tbtsc-thumb-empty { font-size: 13px; color: var(--sc-ink-faint); text-align: center; padding: 10px; }
+.tbtsc-builder .tbtsc-thumb-x {
+  position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%;
+  border: 0; padding: 0; background: rgba(14,42,79,.7); color: #fff; font-size: 18px; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.tbtsc-builder .tbtsc-thumb-x:hover { background: var(--sc-maroon); }
+.tbtsc-item-acts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.tbtsc-builder .tbtsc-item-acts .tbtsc-btn { width: 100% !important; }
+.tbtsc-file { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; }
+.tbtsc-item-fields { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tbtsc-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sc-s3); }
+.tbtsc-builder .tbtsc-field-head .tbtsc-label { margin-bottom: var(--sc-s2); }
+.tbtsc-count { font: 500 13px var(--sc-mono); color: var(--sc-ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbtsc-count.is-over { color: var(--sc-maroon); font-weight: 700; }
+.tbtsc-item-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.tbtsc-item-foot .tbtsc-spacer { flex: 1; }
+
+/* AI at work: a spinner over the button or the picture box. */
+.tbtsc-builder .tbtsc-busy { color: transparent !important; pointer-events: none; }
+.tbtsc-busy::after {
+  content: ''; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(8,86,201,.25); border-top-color: var(--sc-blue); animation: tbtsc-spin .8s linear infinite;
+}
+.tbtsc-thumb.tbtsc-busy::after { width: 28px; height: 28px; }
+.tbtsc-thumb.tbtsc-busy > * { visibility: hidden; }
+@keyframes tbtsc-spin { to { transform: rotate(360deg); } }
+
+.tbtsc-list-tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 20px; }
+.tbtsc-list-tools__end { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; }
+
+.tbtsc-preview { margin-top: var(--sc-s6); padding-top: var(--sc-s5); border-top: 2px solid var(--sc-line-soft); }
+.tbtsc-builder .tbtsc-preview-title { font-family: var(--sc-display) !important; font-size: 17px !important; font-weight: 600; color: var(--sc-ink) !important; margin: 0 0 4px !important; padding: 0 !important; text-transform: none !important; }
+.tbtsc-builder .tbtsc-preview .tbtsc-help { margin: 0 0 18px !important; }
+
+/* ---------- Approve and share ---------- */
+.tbtsc-builder .tbtsc-warnings {
+  list-style: none !important; margin: 0 0 var(--sc-s5) !important; padding: var(--sc-s3) var(--sc-s4) !important;
+  background-color: var(--sc-warn-bg); border-left: 4px solid var(--sc-warn-line); border-radius: 0 var(--sc-r-md) var(--sc-r-md) 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.tbtsc-builder .tbtsc-warnings li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.tbtsc-builder .tbtsc-warnings .tbtsc-linkbtn { color: var(--sc-warn) !important; text-align: left; }
+.tbtsc-builder .tbtsc-warnings .is-blocking .tbtsc-linkbtn { color: var(--sc-maroon) !important; }
+.tbtsc-save-row { display: flex; align-items: center; gap: var(--sc-s3); flex-wrap: wrap; }
+.tbtsc-builder .tbtsc-saved-msg { font-size: 15px; color: var(--sc-green); font-weight: 600; margin: var(--sc-s3) 0 0 !important; padding: 0 !important; min-height: 1.5em; }
+.tbtsc-share {
+  display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--sc-s6); align-items: center;
+  margin-top: var(--sc-s5); padding-top: var(--sc-s5); border-top: 2px solid var(--sc-line-soft);
+}
+.tbtsc-builder .tbtsc-qr {
+  margin: 0 !important; width: 216px; height: 216px; border-radius: var(--sc-r-lg);
+  background-color: var(--sc-surface); border: 3px solid var(--sc-blue);
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--sc-shadow-md);
+}
+.tbtsc-qr canvas, .tbtsc-qr img { width: 176px; height: 176px; }
+.tbtsc-share-body { min-width: 0; }
+.tbtsc-linkrow { display: flex; gap: var(--sc-s3); flex-wrap: wrap; align-items: center; }
+.tbtsc-builder .tbtsc-linkrow .tbtsc-input { flex: 1 1 260px; width: auto !important; }
+.tbtsc-lessonuse { margin-top: var(--sc-s5); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .tbtsc-share { grid-template-columns: 1fr; justify-items: start; }
+  .tbtsc-row3 { grid-template-columns: 1fr; }
+  .tbtsc-builder .tbtsc-stage-title { font-size: 24px !important; }
+}
+@media (max-width: 640px) {
+  .tbtsc-item { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  .tbtsc-stage-card { padding: var(--sc-s5) var(--sc-s4); }
+  .tbtsc-builder .tbtsc-btn--primary { width: 100% !important; padding-left: var(--sc-s4) !important; padding-right: var(--sc-s4) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbtsc-busy::after { animation-duration: 2.4s; }
+  .tbtsc-item, .tbtsc-builder .tbtsc-btn { transition: none; }
+}
