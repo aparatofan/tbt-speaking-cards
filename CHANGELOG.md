@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 8 Dec 2026
+
+- AI pictures: the prompt now asks for a full, saturated palette with each object in its own colour and exactly one object in TBT blue (#0856C9). The old "calm palette with one accent" wording gave washed-out, near-monochrome pictures. Only the palette sentence changed; the style (ink lines, flat fills) and the rest of the prompt are the same. Pictures already made are not changed.
+
 ## 0.1.0 — 8 Dec 2026
 
 First release (spec `docs/SPEC-0.1.0.md`, design `docs/PROTOTYPE-0.1.0.html`, layout A).
