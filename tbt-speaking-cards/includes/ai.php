@@ -36,7 +36,7 @@ function tbt_sc_ai_image_ready() {
 }
 
 /**
- * The system prompt for one situation. Keep the wording (spec T6).
+ * The system prompt for one situation. Keep the wording (spec T6; palette line changed in 0.1.1).
  *
  * @param string $level B1 | B2 | C1.
  * @return string
@@ -148,7 +148,7 @@ function tbt_sc_ai_situation( $title, array $phrases, $level, $topic ) {
 }
 
 /**
- * The picture prompt. Keep the wording (spec T6).
+ * The picture prompt. Keep the wording (spec T6; palette line changed in 0.1.1).
  *
  * @param string $title     Card title.
  * @param string $situation Card situation.
@@ -157,7 +157,7 @@ function tbt_sc_ai_situation( $title, array $phrases, $level, $topic ) {
 function tbt_sc_image_prompt( $title, $situation ) {
     $scene = trim( trim( $title ) . ( '' !== $title && '' !== $situation ? '. ' : '' ) . trim( $situation ) );
 
-    return "A square illustration. Hand-drawn ink line illustration with flat colour fills: thin, slightly uneven black ink lines, two or three soft flat fills that don't quite match the lines, like a spot illustration in a magazine. Plenty of empty off-white background. A calm palette with one accent of deep blue (#0856C9).\n\n"
+    return "A square illustration. Hand-drawn ink line illustration with flat colour fills: thin, slightly uneven black ink lines, flat colour fills that don't quite match the lines, like a spot illustration in a magazine. Plenty of empty off-white background. Use a full, lively palette of clear, saturated colours, warm and cool together (tomato red, mustard yellow, orange, leaf green, pink, teal), with each object in its own colour. Exactly one object in the scene is deep blue (#0856C9); nothing else is blue. Not monochrome, not muted, not pastel, not washed out.\n\n"
         . 'Scene: show one simple, everyday moment from this situation (not the question at the end of it): ' . $scene . "\n\n"
         . 'Keep it simple: no more than three people, shown from the waist up, filling about half of the square. No small decorative details. No text, letters, numbers, labels, prices or logos anywhere. It must read clearly as a small 150 × 150 px thumbnail.';
 }

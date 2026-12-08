@@ -308,7 +308,7 @@ Situation: A team of ten people wants to buy a £200 farewell present for a popu
 - Prompt template (keep the wording):
 
 ```
-A square illustration. Hand-drawn ink line illustration with flat colour fills: thin, slightly uneven black ink lines, two or three soft flat fills that don't quite match the lines, like a spot illustration in a magazine. Plenty of empty off-white background. A calm palette with one accent of deep blue (#0856C9).
+A square illustration. Hand-drawn ink line illustration with flat colour fills: thin, slightly uneven black ink lines, flat colour fills that don't quite match the lines, like a spot illustration in a magazine. Plenty of empty off-white background. Use a full, lively palette of clear, saturated colours, warm and cool together (tomato red, mustard yellow, orange, leaf green, pink, teal), with each object in its own colour. Exactly one object in the scene is deep blue (#0856C9); nothing else is blue. Not monochrome, not muted, not pastel, not washed out.
 
 Scene: show one simple, everyday moment from this situation (not the question at the end of it): {TITLE}. {SITUATION}
 
