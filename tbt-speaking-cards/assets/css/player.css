@@ -1,0 +1,738 @@
+/* TBT Speaking Cards 0.1.0 — player (lessons, the deck page, the builder preview).
+   A clone of TBT Flashcards 2.7.0's player (card style contract v2): the same
+   card, stack, nav and deck page. Every rule is scoped under .tbt-speaking-app
+   so Divi's typography and button styles can't leak in. Card text is sized in
+   container units (cqw) of the card itself and multiplied by --fit, which the
+   JS steps down (5% at a time, to 70%) when the text is long. */
+
+.tbt-speaking-app {
+  --tbt-blue: #0856c9;
+  --tbt-blue-dark: #063f94;
+  --text-primary: #2c2c2a;
+  --text-secondary: #4e6689;
+  --radius: 20px;
+  --shadow: 0 14px 34px rgba(4, 30, 74, 0.22);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sc-font-ui: 'Roboto', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --sc-font-content: 'Roboto Slab', Georgia, serif;
+  --sc-font-identity: 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  font-family: var(--sc-font-ui);
+  font-weight: 400;
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 842px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  background: none;
+  line-height: 1.5;
+}
+
+.tbt-speaking-app *,
+.tbt-speaking-app *::before,
+.tbt-speaking-app *::after {
+  box-sizing: border-box;
+}
+
+.tbt-speaking-app button {
+  font-family: var(--sc-font-ui);
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.tbt-speaking-app button:focus-visible {
+  outline: 2px solid #0856c9;
+  outline-offset: 2px;
+}
+
+/* Divi styles bare headings and paragraphs site-wide. */
+.tbt-speaking-app h4,
+.tbt-speaking-app p {
+  text-transform: none;
+  padding: 0;
+}
+
+/* ── Header ── */
+.tbt-speaking-app .sc-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 4px;
+  gap: 16px;
+}
+
+.tbt-speaking-app .sc-set-title {
+  font-family: var(--sc-font-content);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--tbt-blue);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.tbt-speaking-app .sc-deck-brand {
+  font-family: var(--sc-font-identity);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--tbt-blue);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* ── Table (inline only): the card on plain white, no panel ── */
+.tbt-speaking-app .sc-table {
+  background: transparent;
+  /* Room for the stack offset and nothing more. */
+  padding: 0 16px 20px 0;
+}
+
+.tbt-speaking-app .sc-table .sc-nav {
+  margin-top: 30px;
+}
+
+/* ── Card scene (16:9) ── */
+.tbt-speaking-app .sc-scene {
+  perspective: 1400px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  cursor: pointer;
+  margin-bottom: 0;
+  container-type: inline-size;
+}
+
+/* ── Stack of undealt cards (backs) under the live card ── */
+.tbt-speaking-app .sc-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tbt-speaking-app .sc-stack-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(4, 30, 74, 0.18);
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0 8px, rgba(255,255,255,0) 8px 16px),
+    url(../img/tbt-logo-white.png) no-repeat center calc(50% - 4px) / 22% auto,
+    linear-gradient(150deg, #0856c9, #063f94);
+}
+
+.tbt-speaking-app .sc-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tbt-speaking-app .sc-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tbt-speaking-app .sc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--face-shadow, var(--shadow));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 48px 48px;
+  padding: 7.5cqw 7cqw 8cqw;
+  text-align: center;
+  transition: box-shadow var(--transition);
+  overflow: hidden;
+}
+
+.tbt-speaking-app .sc-content {
+  width: 100%;
+}
+
+/* ── Logo (top-right): colour on the front, white on the back ── */
+.tbt-speaking-app .sc-face::after {
+  content: '';
+  position: absolute;
+  top: 3cqw;
+  right: 3cqw;
+  width: max(26px, 4.6cqw);
+  aspect-ratio: 120 / 104;
+  background: url(../img/tbt-logo-colour.png) no-repeat center / contain;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.tbt-speaking-app .sc-back::after {
+  background-image: url(../img/tbt-logo-white.png);
+  opacity: 0.95;
+}
+
+/* ── Face tag (top-left): SITUATION / PHRASES ── */
+.tbt-speaking-app .sc-tag {
+  position: absolute;
+  top: 3.4cqw;
+  left: 3.6cqw;
+  font-family: var(--sc-font-identity);
+  font-weight: 700;
+  font-size: 11px;
+  font-size: max(10px, 1.5cqw);
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4f6fa6;
+  pointer-events: none;
+}
+
+.tbt-speaking-app .sc-back .sc-tag {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tbt-speaking-app .sc-hint {
+  position: absolute;
+  bottom: 16px;
+  bottom: 3cqw;
+  left: 0;
+  right: 0;
+  font-family: var(--sc-font-ui);
+  font-size: 12px;
+  font-size: max(11px, 1.6cqw);
+  line-height: 1.2;
+  color: #557099;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* ── Front: very light blue with a hairline edge ── */
+.tbt-speaking-app .sc-front {
+  background: #eef4fe;
+  border: 1px solid #d7e4f8;
+  --face-shadow: 0 12px 32px rgba(8, 86, 201, 0.14);
+}
+
+/* Layout A: the square picture on the left, the text on the right. */
+.tbt-speaking-app .sc-fbody {
+  display: grid;
+  grid-template-columns: calc(24cqw * var(--fit, 1)) minmax(0, 1fr);
+  gap: 4.4cqw;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+
+/* No picture: the text takes the full width. */
+.tbt-speaking-app .sc-fbody.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tbt-speaking-app .sc-thumb {
+  aspect-ratio: 1;
+  border-radius: 2.4cqw;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(8, 86, 201, 0.14);
+}
+
+.tbt-speaking-app .sc-thumb img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.tbt-speaking-app .sc-title {
+  font-family: var(--sc-font-content);
+  font-weight: 700;
+  font-size: calc(4.2cqw * var(--fit, 1));
+  line-height: 1.15;
+  color: #0856C9;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5cqw;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tbt-speaking-app .sc-sit {
+  font-family: var(--sc-font-content);
+  font-weight: 400;
+  font-size: calc(2.55cqw * var(--fit, 1));
+  line-height: 1.5;
+  color: #0E2A4F;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Back: TBT blue, white phrases, no pills ── */
+.tbt-speaking-app .sc-back {
+  color: #ffffff;
+  background: linear-gradient(150deg, #0856c9, #063f94);
+  --face-shadow: 0 12px 32px rgba(8, 86, 201, 0.22);
+  border: none;
+  transform: rotateY(180deg);
+}
+
+.tbt-speaking-app .sc-bbody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  text-align: center;
+  width: 100%;
+}
+
+.tbt-speaking-app .sc-intro {
+  font-family: var(--sc-font-content);
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(2.5cqw * var(--fit, 1));
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tbt-speaking-app .sc-phrases {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.tbt-speaking-app .sc-phrase {
+  font-family: var(--sc-font-content);
+  font-weight: 700;
+  font-size: calc(4.6cqw * var(--fit, 1));
+  line-height: 1.2;
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.tbt-speaking-app .sc-empty {
+  font-family: var(--sc-font-content);
+  font-size: calc(2.6cqw * var(--fit, 1));
+  color: #557099;
+}
+
+.tbt-speaking-app .sc-back .sc-empty {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Navigation ── */
+.tbt-speaking-app .sc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tbt-speaking-app .sc-nav-btn {
+  height: 56px;
+  border-radius: 999px;
+  border: 0;
+  background: #dce8fb;
+  color: var(--tbt-blue);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background var(--transition);
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+/* Back (previous): light blue. */
+.tbt-speaking-app .sc-prev-btn {
+  padding: 0 28px 0 22px;
+}
+
+.tbt-speaking-app .sc-prev-btn:hover:not(:disabled) {
+  background: #cfe0fa;
+}
+
+/* Next: solid TBT blue. */
+.tbt-speaking-app .sc-next-btn {
+  padding: 0 22px 0 30px;
+  background: var(--tbt-blue);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(8, 86, 201, 0.3);
+}
+
+.tbt-speaking-app .sc-next-btn:hover:not(:disabled) {
+  background: var(--tbt-blue-dark);
+}
+
+.tbt-speaking-app .sc-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tbt-speaking-app .sc-nav-btn:focus-visible {
+  outline: 2px solid #0856c9;
+  outline-offset: 3px;
+}
+
+.tbt-speaking-app .sc-next-btn:focus-visible {
+  outline-color: #063f94;
+}
+
+.tbt-speaking-app .sc-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.tbt-speaking-app .sc-progress {
+  font-family: var(--sc-font-identity);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #3e5a85;
+  background: #eef4fe;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── Finish card ── */
+.tbt-speaking-app .sc-finish-message {
+  font-family: var(--sc-font-content);
+  font-weight: 700;
+  font-size: 30px;
+  font-size: calc(clamp(24px, 4.6cqw, 40px) * var(--fit, 1));
+  color: var(--tbt-blue);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.tbt-speaking-app .sc-finish-sub {
+  font-family: var(--sc-font-ui);
+  font-weight: 400;
+  font-size: 17px;
+  font-size: calc(clamp(15px, 2.2cqw, 19px) * var(--fit, 1));
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.tbt-speaking-app .sc-again-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tbt-blue);
+  color: #ffffff;
+  font-family: var(--sc-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background var(--transition);
+}
+
+.tbt-speaking-app .sc-again-btn:hover {
+  background: var(--tbt-blue-dark);
+}
+
+/* ── Slide animations ── */
+.tbt-speaking-app .sc-card.slide-left {
+  animation: tbt-sc-slideLeft 0.25s ease-out;
+}
+
+.tbt-speaking-app .sc-card.slide-right {
+  animation: tbt-sc-slideRight 0.25s ease-out;
+}
+
+@keyframes tbt-sc-slideLeft {
+  0% { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tbt-sc-slideRight {
+  0% { opacity: 0; transform: translateX(-30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Single mode: the builder's preview of the card being edited ── */
+.tbt-speaking-app.is-single {
+  max-width: 640px;
+  margin: 0;
+}
+
+/* ── Draft preview banner ── */
+.tbt-speaking-app .sc-preview-banner {
+  padding: 10px 16px;
+  background: #FFF7E6;
+  border-left: 4px solid #E0A526;
+  color: #5a4410;
+  font-family: var(--sc-font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+/* ── Responsive (inline) ── */
+@media (max-width: 480px) {
+  .tbt-speaking-app .sc-set-title {
+    font-size: 17px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   Deck mode — the set's own URL. A fixed full-viewport layer, as in
+   Flashcards and Swipe, so no theme chrome can show. White behind the card.
+   ════════════════════════════════════════════════════════════════════════ */
+
+body.tbtsc-deck-page {
+  margin: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tbt-speaking-app.is-deck {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  /* Below WordPress's admin bar (99999), as in Swipe. */
+  z-index: 99990;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  -webkit-user-select: none;
+  user-select: none;
+  --deck-card-w: min(720px, 62vw, calc((100dvh - 220px) * 16 / 9));
+}
+
+body.admin-bar .tbt-speaking-app.is-deck {
+  top: 32px;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .tbt-speaking-app.is-deck {
+    top: 46px;
+    height: calc(100vh - 46px);
+    height: calc(100dvh - 46px);
+  }
+}
+
+.tbt-speaking-app.is-deck .sc-header {
+  position: absolute;
+  top: 28px;
+  left: 3.6vw;
+  right: 3.6vw;
+  margin: 0;
+  padding: 0;
+}
+
+.tbt-speaking-app.is-deck .sc-set-title {
+  font-family: var(--sc-font-identity);
+  font-size: max(11px, 0.75vw);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #888780;
+}
+
+.tbt-speaking-app.is-deck .sc-deck-brand {
+  color: #888780;
+  opacity: 1;
+}
+
+/* The draft preview: the banner across the top, the header under it. */
+.tbt-speaking-app.is-deck .sc-preview-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  border-left: 0;
+  border-bottom: 1px solid #F1D79B;
+}
+
+.tbt-speaking-app.is-deck.is-preview {
+  --deck-card-w: min(720px, 62vw, calc((100dvh - 270px) * 16 / 9));
+}
+
+.tbt-speaking-app.is-deck.is-preview .sc-header {
+  top: 62px;
+}
+
+.tbt-speaking-app.is-deck .sc-scene {
+  width: var(--deck-card-w);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0;
+}
+
+/* Faces use the base cqw values, so the deck page and a lesson match
+   exactly. Only the finish card is tuned here. */
+
+.tbt-speaking-app.is-deck .sc-finish-message { font-size: calc(5.5cqw * var(--fit, 1)); }
+.tbt-speaking-app.is-deck .sc-finish-sub { font-size: calc(max(14px, 2.6cqw) * var(--fit, 1)); margin-top: 1.3cqw; }
+.tbt-speaking-app.is-deck .sc-again-btn {
+  margin-top: 3.9cqw;
+  height: max(40px, 7.1cqw);
+  padding: 0 4.2cqw;
+  font-size: max(13px, 2.1cqw);
+}
+
+.tbt-speaking-app.is-deck .sc-nav {
+  width: var(--deck-card-w);
+  margin-top: 30px;
+}
+
+.tbt-speaking-app.is-deck .sc-deck-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(8, 86, 201, 0.1);
+}
+
+.tbt-speaking-app.is-deck .sc-deck-bar-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--tbt-blue);
+  transition: width 0.3s;
+}
+
+@media (max-width: 899px) {
+  /* As Flashcards: a white page, a portrait card, 8% smaller so the stack shows. */
+  .tbt-speaking-app.is-deck {
+    --deck-card-w: calc(min(84vw, calc((100dvh - 190px) * 3 / 4.1)) * 0.92);
+  }
+
+  .tbt-speaking-app.is-deck.is-preview {
+    --deck-card-w: calc(min(84vw, calc((100dvh - 250px) * 3 / 4.1)) * 0.92);
+  }
+
+  .tbt-speaking-app.is-deck .sc-header {
+    top: 22px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .tbt-speaking-app.is-deck.is-preview .sc-header {
+    top: 70px;
+  }
+
+  .tbt-speaking-app.is-deck .sc-set-title,
+  .tbt-speaking-app.is-deck .sc-deck-brand {
+    font-size: 10px;
+  }
+
+  .tbt-speaking-app.is-deck .sc-scene {
+    aspect-ratio: 3 / 4.1;
+  }
+
+  .tbt-speaking-app.is-deck .sc-face {
+    border-radius: 18px;
+    padding: 22px;
+    padding: 11cqw 7cqw 12cqw;
+  }
+
+  .tbt-speaking-app.is-deck .sc-stack-card { border-radius: 18px; }
+
+  .tbt-speaking-app.is-deck .sc-hint { bottom: 14px; font-size: 11px; }
+
+  /* Portrait card: the picture above the text, about 40% of the card width. */
+  .tbt-speaking-app.is-deck .sc-fbody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5cqw;
+  }
+
+  .tbt-speaking-app.is-deck .sc-thumb {
+    width: calc(40cqw * var(--fit, 1));
+    flex: 0 0 auto;
+    border-radius: 4cqw;
+  }
+
+  .tbt-speaking-app.is-deck .sc-title { font-size: calc(7.4cqw * var(--fit, 1)); margin-bottom: 2.6cqw; }
+  .tbt-speaking-app.is-deck .sc-sit { font-size: calc(max(12px, 4.4cqw) * var(--fit, 1)); }
+  .tbt-speaking-app.is-deck .sc-intro { font-size: calc(max(12px, 4.4cqw) * var(--fit, 1)); }
+  .tbt-speaking-app.is-deck .sc-phrase { font-size: calc(7.6cqw * var(--fit, 1)); }
+  .tbt-speaking-app.is-deck .sc-bbody { gap: 5cqw; }
+  .tbt-speaking-app.is-deck .sc-phrases { gap: 2.8cqw; }
+
+  .tbt-speaking-app.is-deck .sc-finish-message { font-size: calc(9.5cqw * var(--fit, 1)); }
+  .tbt-speaking-app.is-deck .sc-finish-sub { font-size: calc(max(14px, 4.8cqw) * var(--fit, 1)); }
+  .tbt-speaking-app.is-deck .sc-again-btn { font-size: 14px; height: 44px; padding: 0 22px; margin-top: 20px; }
+
+  /* The pills and counter need a little more width than the smaller card. */
+  .tbt-speaking-app.is-deck .sc-nav {
+    width: min(calc(100vw - 32px), max(var(--deck-card-w), 340px));
+    margin-top: 18px;
+    gap: 8px;
+  }
+
+  .tbt-speaking-app.is-deck .sc-nav-btn {
+    height: 48px;
+    font-size: 14px;
+  }
+}
+
+/* ── Reduced motion: no flip or slide. ── */
+@media (prefers-reduced-motion: reduce) {
+  .tbt-speaking-app .sc-card,
+  .tbt-speaking-app .sc-face,
+  .tbt-speaking-app .sc-nav-btn,
+  .tbt-speaking-app .sc-deck-bar-fill {
+    transition: none;
+  }
+
+  .tbt-speaking-app .sc-card.slide-left,
+  .tbt-speaking-app .sc-card.slide-right {
+    animation: none;
+  }
+}
