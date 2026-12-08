@@ -36,7 +36,7 @@ function tbt_sc_ai_image_ready() {
 }
 
 /**
- * The system prompt for one situation. Keep the wording (spec T6; palette line changed in 0.1.1).
+ * The system prompt for one situation. Keep the wording (spec T6).
  *
  * @param string $level B1 | B2 | C1.
  * @return string
