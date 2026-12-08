@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 8 Dec 2026
+
+- AI pictures: 0.1.1's saturated palette was too loud and unnatural. The palette sentence now asks for natural, true-to-life colours (like a camera's Natural profile: soft colours, gentle contrast, realistic skin tones), a varied everyday palette, and still exactly one object in TBT blue. The rest of the prompt is unchanged.
+
 ## 0.1.1 — 8 Dec 2026
 
 - AI pictures: the prompt now asks for a full, saturated palette with each object in its own colour and exactly one object in TBT blue (#0856C9). The old "calm palette with one accent" wording gave washed-out, near-monochrome pictures. Only the palette sentence changed; the style (ink lines, flat fills) and the rest of the prompt are the same. Pictures already made are not changed.

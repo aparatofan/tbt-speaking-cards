@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TBT Speaking Cards
  * Description: Situation cards with phrases for speaking practice, with AI-written situations and pictures.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: Mariusz Mirecki
  * Text Domain: tbt-speaking-cards
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'TBT_SC_VERSION', '0.1.1' );
+define( 'TBT_SC_VERSION', '0.1.2' );
 define( 'TBT_SC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TBT_SC_URL', plugin_dir_url( __FILE__ ) );
 define( 'TBT_SC_POST_TYPE', 'tbt_speaking_set' );
