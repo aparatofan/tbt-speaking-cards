@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 8 Dec 2026
+
+- AI pictures: new style — loose pen-and-ink with soft watercolour washes, natural colours, one object in TBT blue, fading into white paper; one or two people and two or three objects at most. Tested in ChatGPT and Gemini: Gemini matched it best, so the picture provider moves to Gemini once TBT Hub 1.9.0 is live (a setting in AI Keys; no change here).
+- Saving a picture now keeps JPEG as `.jpg` (Gemini can send JPEG); WebP and PNG as before.
+
 ## 0.1.2 — 8 Dec 2026
 
 - AI pictures: 0.1.1's saturated palette was too loud and unnatural. The palette sentence now asks for natural, true-to-life colours (like a camera's Natural profile: soft colours, gentle contrast, realistic skin tones), a varied everyday palette, and still exactly one object in TBT blue. The rest of the prompt is unchanged.

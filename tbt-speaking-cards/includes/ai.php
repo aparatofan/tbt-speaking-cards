@@ -148,7 +148,7 @@ function tbt_sc_ai_situation( $title, array $phrases, $level, $topic ) {
 }
 
 /**
- * The picture prompt. Keep the wording (spec T6; palette line changed in 0.1.2).
+ * The picture prompt. Keep the wording (spec T6; rewritten in 0.1.3: watercolour).
  *
  * @param string $title     Card title.
  * @param string $situation Card situation.
@@ -157,9 +157,9 @@ function tbt_sc_ai_situation( $title, array $phrases, $level, $topic ) {
 function tbt_sc_image_prompt( $title, $situation ) {
     $scene = trim( trim( $title ) . ( '' !== $title && '' !== $situation ? '. ' : '' ) . trim( $situation ) );
 
-    return "A square illustration. Hand-drawn ink line illustration with flat colour fills: thin, slightly uneven black ink lines, flat colour fills that don't quite match the lines, like a spot illustration in a magazine. Plenty of empty off-white background. Natural, true-to-life colours, like a photo in a camera's natural colour profile: soft colours with gentle contrast that sit calmly together, realistic skin tones and hair, warm natural daylight. A varied, everyday palette (warm earth tones, ochre, terracotta, sage and olive green, warm greys, soft creams), with each object in its own natural colour. Exactly one object in the scene is deep blue (#0856C9); nothing else is blue. Not neon, not oversaturated, not cartoonish, but not monochrome or washed out either.\n\n"
+    return "A square illustration in loose pen-and-ink with soft watercolour washes, like a page from an illustrator's sketchbook. Thin, slightly uneven ink lines over transparent watercolour that bleeds a little past the lines, with visible paper texture. Natural, gentle colours in warm daylight: real skin tones, soft earth tones, muted greens, creams. One object is a clear deep blue (#0856C9) wash, the boldest colour in the picture, while everything else keeps its natural colour. The picture fades into plain white paper towards the edges, with only a hint of background.\n\n"
         . 'Scene: show one simple, everyday moment from this situation (not the question at the end of it): ' . $scene . "\n\n"
-        . 'Keep it simple: no more than three people, shown from the waist up, filling about half of the square. No small decorative details. No text, letters, numbers, labels, prices or logos anywhere. It must read clearly as a small 150 × 150 px thumbnail.';
+        . 'Keep it simple: one or two people, shown from the waist up, filling about half of the square, and no more than two or three objects. No busy background, no small decorative details. No text, letters, numbers, labels, prices or logos anywhere. It must read clearly as a small 150 × 150 px thumbnail.';
 }
 
 /**
@@ -218,8 +218,10 @@ function tbt_sc_ai_image( $title, $situation, $set_id ) {
         return $fail;
     }
 
-    $mime = isset( $result['mime'] ) && 'image/png' === $result['mime'] ? 'image/png' : 'image/webp';
-    $ext  = 'image/png' === $mime ? '.png' : '.webp';
+    // OpenAI sends WebP or PNG; Gemini (TBT Hub 1.9.0+) sends PNG or JPEG.
+    $exts = array( 'image/webp' => '.webp', 'image/png' => '.png', 'image/jpeg' => '.jpg' );
+    $mime = isset( $result['mime'], $exts[ $result['mime'] ] ) ? (string) $result['mime'] : 'image/webp';
+    $ext  = $exts[ $mime ];
     $slug = sanitize_title( $title );
     $name = 'speaking-card-' . ( '' !== $slug ? $slug : 'picture' ) . '-' . time() . $ext;
 
